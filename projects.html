@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Projects Gallery</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f8fafc}
+h2{text-align:center;margin:30px 0}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+padding:0 8% 60px;
+}
+
+.item img{
+width:100%;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.item img:hover{transform:scale(1.05)}
+
+#lb{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+}
+
+#lb img{max-width:90%;max-height:85%}
+
+.close{position:absolute;top:20px;right:40px;font-size:40px;color:white;cursor:pointer}
+
+.back{display:block;text-align:center;margin:30px;color:#2563eb;text-decoration:none;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<h2>All Project Images</h2>
+
+<div class="gallery">
+<div class="item"><img src="portfolio_images/project_1.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_10.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_11.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_12.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_13.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_14.jpeg" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_15.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_16.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_17.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_18.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_19.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_2.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_20.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_21.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_22.jpeg" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_23.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_24.jpeg" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_3.jpeg" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_4.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_5.jpeg" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_6.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_7.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_8.png" onclick="openLB(this.src)"></div><div class="item"><img src="portfolio_images/project_9.png" onclick="openLB(this.src)"></div>
+</div>
+
+<div id="lb" onclick="closeLB()">
+<span class="close">&times;</span>
+<img id="lbimg">
+</div>
+
+<a href="index.html" class="back">⬅ Back to Portfolio</a>
+
+<script>
+function openLB(src){
+ document.getElementById('lb').style.display='flex';
+ document.getElementById('lbimg').src=src;
+}
+function closeLB(){
+ document.getElementById('lb').style.display='none';
+}
+</script>
+
+</body>
+</html>

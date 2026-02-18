@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sujan Kumar | Projects Gallery</title>
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+
+h2 {
+    text-align:center;
+    margin:40px 0 20px;
+}
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:0 8% 60px;
+}
+
+.gallery-item {
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.gallery-item img {
+    width:100%;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.gallery-item img:hover {
+    transform:scale(1.03);
+}
+
+/* LIGHTBOX */
+#lightbox {
+    position:fixed;
+    display:none;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+}
+
+#lightbox img {
+    max-width:90%;
+    max-height:85%;
+}
+
+#lightbox span {
+    position:absolute;
+    top:20px;
+    right:40px;
+    font-size:40px;
+    color:white;
+    cursor:pointer;
+}
+
+.back {
+    display:block;
+    text-align:center;
+    margin:30px;
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Project Gallery</h2>
+
+<div class="gallery">
+
+    <div class="gallery-item">
+        <img src="portfolio_images/project_1.png" onclick="openLightbox(this.src)">
+        <p>System Architecture Diagram</p>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="portfolio_images/project_10.png" onclick="openLightbox(this.src)">
+        <p>PLS‑SEM Model Results</p>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="portfolio_images/project_11.png" onclick="openLightbox(this.src)">
+        <p>Bootstrapping Analysis Graph</p>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="portfolio_images/project_12.png" onclick="openLightbox(this.src)">
+        <p>Cybersecurity Framework Flow</p>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="portfolio_images/project_13.png" onclick="openLightbox(this.src)">
+        <p>Stakeholder Survey Charts</p>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="portfolio_images/project_14.jpeg" onclick="openLightbox(this.src)">
+        <p>Performance Metrics Visualization</p>
+    </div>
+    
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+<span>&times;</span>
+<img id="lightbox-img">
+</div>
+
+<a href="sujan_portfolio_index.html" class="back">⬅ Back to Portfolio</a>
+
+<script>
+function openLightbox(src){
+    document.getElementById("lightbox").style.display="flex";
+    document.getElementById("lightbox-img").src = src;
+}
+function closeLightbox(){
+    document.getElementById("lightbox").style.display="none";
+}
+</script>
+
+</body>
+</html>
